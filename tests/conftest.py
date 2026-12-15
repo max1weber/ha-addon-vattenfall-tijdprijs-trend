@@ -90,6 +90,7 @@ sys.modules['homeassistant.core'] = core_mock
 sys.modules['homeassistant.helpers'] = helpers_mock
 sys.modules['homeassistant.helpers.config_validation'] = config_validation_mock
 sys.modules['homeassistant.helpers.selector'] = selector_mock
+sys.modules['homeassistant.helpers.aiohttp_client'] = helpers_mock.aiohttp_client
 sys.modules['homeassistant.components'] = components_mock
 sys.modules['homeassistant.components.sensor'] = sensor_mock
 sys.modules['homeassistant.const'] = const_mock

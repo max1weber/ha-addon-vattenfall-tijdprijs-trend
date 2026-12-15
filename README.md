@@ -80,6 +80,27 @@ Na configuratie zijn de volgende entiteiten beschikbaar in Home Assistant:
 
 > **Note:** Entity IDs can be customized in Home Assistant (Settings → Devices & Services → Entities) if you prefer shorter names like `sensor.importprijs_per_uur`
 
+#### Vergelijking met een dynamisch contract
+- `sensor.vattenfall_tijdprijs_dynamische_importprijs` - Wat je dit uur zou betalen bij een dynamisch contract (€/kWh, incl. btw)
+
+De prijs is `EPEX × 1,21 + opslag + energiebelasting`. De EPEX day-ahead-prijzen komen van de openbare EnergyZero-API: vandaag bij de eerste update, morgen zodra ze rond 13:00 gepubliceerd zijn (daarna één poging per uur tot ze er zijn). De opslag is standaard € 0,01936/kWh incl. btw (`dynamic_markup` in de config entry). Bij een storing blijven de laatst opgehaalde prijzen staan.
+
+Attributen: `hourly_prices` (per uur `time`, `epex` excl. btw en `price` all-in) en `apexcharts_data`. Als lijn over de TijdPrijs-kolommen:
+
+```yaml
+series:
+  - entity: sensor.vattenfall_tijdprijs_importprijs_per_uur
+    type: column
+    data_generator: |
+      return entity.attributes.hourly_prices.map((r) => [new Date(r.time).getTime(), r.price]);
+  - entity: sensor.vattenfall_tijdprijs_dynamische_importprijs
+    name: Dynamisch (EPEX all-in)
+    type: line
+    curve: stepline
+    data_generator: |
+      return entity.attributes.hourly_prices.map((r) => [new Date(r.time).getTime(), r.price]);
+```
+
 #### Teruglever Sensoren
 - `sensor.vattenfall_tijdprijs_terugleververgoeding` - Teruglever vergoeding (€/kWh)
 - `sensor.vattenfall_tijdprijs_terugleverkosten` - Teruglever kosten (€/kWh)
