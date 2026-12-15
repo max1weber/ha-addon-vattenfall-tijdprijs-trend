@@ -273,8 +273,8 @@ class TestAsyncSetupEntry:
         # Get the entities that were added
         added_entities = async_add_entities.call_args[0][0]
         
-        # Should have 7 sensors (2 dynamic + 2 export + 3 fixed cost)
-        assert len(added_entities) == 7
+        # Should have 8 sensors (2 time-of-use + 1 dynamic + 2 export + 3 fixed cost)
+        assert len(added_entities) == 8
 
     async def test_setup_entry_sensor_names(self):
         """Test that setup_entry creates sensors with correct names."""

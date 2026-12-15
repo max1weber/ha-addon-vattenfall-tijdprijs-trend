@@ -8,7 +8,7 @@ This is a Home Assistant custom integration for Vattenfall TijdPrijs dynamic ene
 - Export compensation and costs for returned electricity
 
 **Domain**: `vattenfall_tijdprijs`  
-**Current Version**: 1.1.0  
+**Current Version**: 1.2.0  
 **License**: AGPL-3.0-only  
 **Language**: Python 3.x  
 **Framework**: Home Assistant Core
@@ -181,8 +181,8 @@ This integration is primarily for Dutch users:
 
 ## Important Notes
 
-1. **No External API Calls**: This is a calculated integration (`iot_class: calculated`), it does not make external API calls
-2. **State Management**: All pricing data is calculated from configuration, not fetched dynamically
+1. **One External API Call**: TijdPrijs prices are calculated from configuration; only `epex.py` fetches EPEX day-ahead prices from the public EnergyZero API (`iot_class: cloud_polling`) for the dynamic-contract comparison sensor, through Home Assistant's shared aiohttp session
+2. **State Management**: TijdPrijs pricing is calculated from configuration; EPEX prices are cached in `DynamicPriceSensor` and refetched per day, hourly while tomorrow is missing
 3. **Version Sync**: Keep version number consistent across:
    - `const.py` (VERSION)
    - `manifest.json` (version)

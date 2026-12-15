@@ -7,11 +7,13 @@ from homeassistant import config_entries
 from homeassistant.core import callback
 
 from .const import (
+    CONF_DYNAMIC_MARKUP,
     CONF_EXPORT_COMPENSATION,
     CONF_EXPORT_COSTS,
     CONF_FIXED_DELIVERY,
     CONF_FIXED_GRID,
     CONF_FIXED_TAX_REDUCTION,
+    DEFAULT_DYNAMIC_MARKUP,
     DEFAULT_EXPORT_COMPENSATION,
     DEFAULT_EXPORT_COSTS,
     DEFAULT_FIXED_DELIVERY,
@@ -43,6 +45,9 @@ class VattenfallConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 ),
                 CONF_EXPORT_COSTS: user_input.get(
                     CONF_EXPORT_COSTS, DEFAULT_EXPORT_COSTS
+                ),
+                CONF_DYNAMIC_MARKUP: user_input.get(
+                    CONF_DYNAMIC_MARKUP, DEFAULT_DYNAMIC_MARKUP
                 ),
             }
 
